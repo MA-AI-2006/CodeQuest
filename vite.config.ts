@@ -9,9 +9,8 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
-      // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
+      // Copies src/assets, pyodide, and @yowasp/clang static runtimes into dist/
+      // so root-relative URLs work in both Express production and Vercel static hosting.
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
@@ -20,10 +19,30 @@ export default defineConfig(() => {
             return;
           }
           const distDir = path.resolve(__dirname, 'dist');
+          if (!fs.existsSync(distDir)) {
+            return;
+          }
+
           const srcAssets = path.resolve(__dirname, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
-          if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
+          if (fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          }
+
+          const pyodideSrc = path.resolve(__dirname, 'node_modules/pyodide');
+          const pyodideDest = path.resolve(distDir, 'pyodide');
+          if (fs.existsSync(pyodideSrc)) {
+            fs.cpSync(pyodideSrc, pyodideDest, {
+              recursive: true,
+              force: true,
+              filter: (src) => !src.endsWith('.map'),
+            });
+          }
+
+          const clangSrc = path.resolve(__dirname, 'node_modules/@yowasp/clang/gen');
+          const clangDest = path.resolve(distDir, 'yowasp-clang');
+          if (fs.existsSync(clangSrc)) {
+            fs.cpSync(clangSrc, clangDest, {recursive: true, force: true});
           }
         },
       },
