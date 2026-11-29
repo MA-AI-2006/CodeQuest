@@ -1,0 +1,52 @@
+{
+  "entities": {
+    "PlayerSaveData": {
+      "title": "PlayerSaveData",
+      "description": "Persisted CodeQuest RPG progress, creatures, cards, achievements, and curriculum mastery per user.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "username": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "activeLanguage": {
+          "type": "string",
+          "enum": ["python", "cpp"]
+        },
+        "experienceLevel": {
+          "type": "string",
+          "enum": ["beginner", "some", "intermediate"]
+        },
+        "xp": {
+          "type": "number"
+        },
+        "level": {
+          "type": "number"
+        },
+        "coins": {
+          "type": "number"
+        },
+        "progressPayload": {
+          "type": "object"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerUid", "username", "activeLanguage", "progressPayload", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/saveData/{saveId}": {
+      "schema": { "$ref": "#/entities/PlayerSaveData" },
+      "description": "User-owned CodeQuest cloud save document isolated strictly to the authenticated user."
+    }
+  }
+}

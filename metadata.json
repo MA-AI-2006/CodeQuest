@@ -1,0 +1,6 @@
+{
+  "name": "CodeQuest",
+  "description": "Your code. Your creatures. Your adventure. A turn-based creature-collecting programming RPG powered by real Python (Pyodide) and C++ (WebAssembly Clang) execution and Gemini AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
